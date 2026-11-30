@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oceanic — Sea Turtles</title>
+  <meta name="description" content="Follow one sea turtle through the three chapters of its life at sea." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#journey">Skip to the journey</a>
+
+  <header class="nav" aria-label="Main">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="59" height="31" /><span>Oceanic</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#top">Home</a><a href="#journey">Daily life</a><a href="#chapter-1">Facts</a><a href="#explore">Explore</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fixed WebGL layer: the turtle swims over every section -->
+  <canvas id="turtle-canvas" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="screen hero" id="top" data-depth="0">
+      <div class="rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <img class="starfish" src="assets/starfish.png" alt="" aria-hidden="true" />
+      <div class="hero-content">
+        <span class="chip"><i></i>Fascinating life of</span>
+        <h1 class="display">Sea turtles</h1>
+        <p class="lede">Let’s dive into the life of sea turtles, one of the ocean’s most well-known but mysterious creatures. We’ll break it down into three key stops — each one a crucial chapter in the sea turtle’s journey.</p>
+        <div class="cta">
+          <a class="btn primary" href="#journey">Start the journey <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="#explore">Learn more</a>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt>7</dt><dd>Species roam the world’s oceans</dd></div>
+        <div><dt>50+</dt><dd>Years — a typical lifespan</dd></div>
+        <div><dt>10,000 km</dt><dd>Covered on some migrations</dd></div>
+      </dl>
+      <div class="turtle-spot" data-heading="135" aria-hidden="true"><img src="assets/turtle-fallback.png" alt="" /></div>
+    </section>
+
+    <section class="screen intro" id="journey" data-depth="1">
+      <div class="intro-content">
+        <span class="chip"><i></i>The journey</span>
+        <h2 class="title">Three chapters of a life at sea</h2>
+        <p class="lede">From a frantic dash across the sand to a return thousands of kilometres later — follow one turtle through the moments that define its life.</p>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">Scroll to dive<span></span></div>
+      <div class="turtle-spot" data-heading="0" aria-hidden="true"><img src="assets/turtle-fallback.png" alt="" /></div>
+    </section>
+
+    <section class="screen chapter" id="chapter-1" data-depth="2">
+      <div class="chapter-row">
+        <span class="chapter-num" aria-hidden="true">01</span>
+        <article class="card">
+          <div class="meta"><span class="stage">Stage 01 · Hatchling</span><span class="depth">0 m · The beach</span></div>
+          <h3>The first swim</h3>
+          <p>When sea turtles hatch, their first big challenge is to get to the ocean from the beach. It’s a race against time and predators. Once they hit the water, they start what’s often called the ‘lost years’ because they drift far out to sea and aren’t easy to track.</p>
+        </article>
+      </div>
+      <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><span>Chapter 1 of 3</span></div>
+      <div class="turtle-spot" data-heading="-40" aria-hidden="true"><img src="assets/turtle-fallback.png" alt="" /></div>
+    </section>
+
+    <section class="screen chapter flip" id="chapter-2" data-depth="3">
+      <div class="chapter-row">
+        <span class="chapter-num" aria-hidden="true">02</span>
+        <article class="card">
+          <div class="meta"><span class="stage">Stage 02 · Juvenile</span><span class="depth">0–200 m · Reefs &amp; seagrass</span></div>
+          <h3>Where they hang out</h3>
+          <p>As they get older, sea turtles find a place that’s good for food and not too dangerous. These spots can be coral reefs, seagrass meadows, or open ocean. They stick around these areas, munching on their favourite foods and growing bigger.</p>
+        </article>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i><i class="on"></i><i></i><span>Chapter 2 of 3</span></div>
+      <div class="turtle-spot" data-heading="45" aria-hidden="true"><img src="assets/turtle-fallback.png" alt="" /></div>
+    </section>
+
+    <section class="screen chapter" id="chapter-3" data-depth="4">
+      <div class="chapter-row">
+        <span class="chapter-num" aria-hidden="true">03</span>
+        <article class="card">
+          <div class="meta"><span class="stage">Stage 03 · Adult</span><span class="depth">Open ocean → Shore</span></div>
+          <h3>Going home to nest</h3>
+          <p>When it’s time to lay eggs, female sea turtles take a long trip back to where they were born. It’s a big circle-of-life moment. They lay their eggs on the beach, cover them up, and then head back to their feeding grounds.</p>
+        </article>
+      </div>
+      <div class="progress" aria-hidden="true"><i></i><i></i><i class="on"></i><span>Chapter 3 of 3</span></div>
+      <div class="turtle-spot" data-heading="-135" aria-hidden="true"><img src="assets/turtle-fallback.png" alt="" /></div>
+    </section>
+
+    <section class="screen explore" id="explore" data-depth="5">
+      <div class="explore-head">
+        <div>
+          <span class="chip"><i></i>Keep exploring</span>
+          <h2 class="title">Explore more ocean life</h2>
+          <p class="lede">Don’t stop at sea turtles — there’s a whole ocean full of amazing creatures waiting to be discovered! From the colourful coral reefs to the mysterious depths, each layer of the ocean has its own set of residents.</p>
+        </div>
+        <a class="btn primary" href="#top">Learn more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <ul class="zones">
+        <li class="zone sun"><span>0–200 m</span><h3>Sunlight zone</h3><p>Where sea turtles feed and most ocean life thrives in warm, bright water.</p></li>
+        <li class="zone twi"><span>200–1,000 m</span><h3>Twilight zone</h3><p>Light fades to blue-black. Many creatures here make their own light.</p></li>
+        <li class="zone mid"><span>1,000 m +</span><h3>Midnight zone</h3><p>Total darkness and crushing pressure — home to some of the strangest life on Earth.</p></li>
+      </ul>
+      <div class="turtle-spot" data-heading="-20" aria-hidden="true"><img src="assets/turtle-fallback.png" alt="" /></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="74" height="39" /><span>Oceanic</span></a>
+        <p>Unraveling the mysteries of marine life, where we break down the incredible journeys of sea creatures.</p>
+      </div>
+      <div class="footer-cols">
+        <div><h4>Company</h4><a href="#">About us</a><a href="#">Careers</a><a href="#">Contact</a></div>
+        <div><h4>Resources</h4><a href="#">Newsletter</a><a href="#">E-book</a></div>
+        <div><h4>Legal</h4><a href="#">Press</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+      </div>
+    </div>
+    <p class="credit">Personal project of JCPandi</p>
+    <div class="turtle-spot" data-heading="-12" aria-hidden="true"><img src="assets/turtle-fallback.png" alt="" /></div>
+  </footer>
+
+  <script type="module" src="seabed.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
